@@ -1,41 +1,44 @@
 First add LtiLibrary to your ASP.NET web site
 
-        Install-Package LtiLibrary.NetCore
+    Install-Package LtiLibrary.NetCore
 
-Then build your LTI request inside of an Action
+Add a `using` to your controller
 
-        public IActionResult Launch()
-        {
-            var request = new LtiRequest(LtiConstants.BasicLaunchLtiMessageType);
-            request.Url = new Uri("http://lti.tools/test/tp.php");
-            request.ConsumerKey = "12345";
-            request.ResourceLinkId = "launch";
-            request.Signature = request.SubstituteCustomVariablesAndGenerateSignature("secret");
-            return View(request);
-        }
+    using LtiLibrary.NetCore.Lti.v1;
 
-And finally, create a View that will post the request
+Build your LTI request
 
-        <!DOCTYPE html>
+    public IActionResult Launch()
+    {
+        var request = new LtiRequest(LtiConstants.BasicLaunchLtiMessageType);
+        request.Url = new Uri("http://lti.tools/test/tp.php");
+        request.ConsumerKey = "12345";
+        request.ResourceLinkId = "launch";
+        request.Signature = request.SubstituteCustomVariablesAndGenerateSignature("secret");
+        return View(request);
+    }
 
-        <html>
-        <head>
-            <title>title</title>
-        </head>
-        <body>
-        <div>
-            <form id="form" action="@Model.Url" method="post">
-                @foreach (var name in Model.Parameters.AllKeys)
-                {
-                    <input type="hidden" name="@name" value="@Model.Parameters[name]" />
-                }
-            </form>
+And finally, use a View that will cause the user's browser to [post the request](wiki/TP-Basic-Launch) to the Tool Provider
 
-            <script>
-                document.getElementById("form").submit();
-            </script>      
-        </div>
-        </body>
-        </html>
+    <!DOCTYPE html>
 
-That's it. Invoke the action, and it will launch the LTI tool!
+    <html>
+    <head>
+        <title>title</title>
+    </head>
+    <body>
+    <div>
+        <form id="form" action="@Model.Url" method="post">
+            @foreach (var name in Model.Parameters.AllKeys)
+            {
+                <input type="hidden" name="@name" value="@Model.Parameters[name]" />
+            }
+        </form>
+        <script>
+            document.getElementById("form").submit();
+        </script>      
+    </div>
+    </body>
+    </html>
+
+That's it. Invoke the action, and launch the LTI tool!
