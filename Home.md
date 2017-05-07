@@ -6,4 +6,4 @@ Welcome to the LtiLibrary wiki!
 
 ## Tool Provider
 * [Receive Basic Launch](wiki/Tool-Provider-Basic-Launch)
-* [Get Context Users](wiki/Tool-Provider-Membership-Get-Users)
+* [Get Context Membership](wiki/Tool-Provider-Get-Context-Membership)
