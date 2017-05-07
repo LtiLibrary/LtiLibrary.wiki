@@ -1,10 +1,9 @@
 Welcome to the LtiLibrary wiki! 
 
-## Tool Consumer (Start Here)
-* [Request Basic Launch](wiki/Tool-Consumer-Basic-Launch)
+## Tool Consumer
+* [Request Basic Launch](wiki/Tool-Consumer-Basic-Launch) (start here)
+* [Support Membership Service](wiki/Tool-Consumer-Membership-Service)
 
 ## Tool Provider
 * [Receive Basic Launch](wiki/Tool-Provider-Basic-Launch)
-
-## Membership Service 1.0
-* [Get Users](wiki/Membership-Get-Users)
+* [Get Context Users](wiki/Tool-Provider-Membership-Get-Users)
