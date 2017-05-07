@@ -11,13 +11,12 @@ Get the Membership Service URL from the LTI request
 
 Ask the Tool Consumer for the list of users in the context
 
-                if (!string.IsNullOrEmpty(serviceUrl))
-                {
-                    using (var client = new HttpClient())
-                    {
-                        var users =
-                            await MembershipClient.GetMembershipAsync(client, serviceUrl, ltiRequest.ConsumerKey,
-                                sharedSecret);
-                    }
-                }
-
+    if (!string.IsNullOrEmpty(serviceUrl))
+    {
+        using (var client = new HttpClient())
+        {
+            var users =
+                await MembershipClient.GetMembershipAsync(client, serviceUrl, ltiRequest.ConsumerKey,
+                    sharedSecret);
+        }
+    }
