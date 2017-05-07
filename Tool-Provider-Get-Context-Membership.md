@@ -1,6 +1,6 @@
 As a Tool Provider you may want to know if there are other users in the course. If the Tool Consummer supports [Membership Service 1.0](https://www.imsglobal.org/specs/ltimemv1p0) then you can ask it when you [receive](wiki/TP-Launch-Request) an LTI launch request.
  
-Add `usings` to your launch handler
+Add `usings` to your tool's request handler
 
     using LtiLibrary.NetCore.Clients;
     using LtiLibrary.NetCore.Lis.v1;
