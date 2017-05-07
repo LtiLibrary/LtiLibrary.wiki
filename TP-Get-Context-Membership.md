@@ -2,15 +2,20 @@ As a Tool Provider you may want to know if there are other users in the course. 
  
 Add `usings` to your tool's request handler
 
+```csharp
     using LtiLibrary.NetCore.Clients;
     using LtiLibrary.NetCore.Lis.v1;
+```
 
 Get the Membership Service URL from the LTI request
 
+```csharp
     var serviceUrl = ltiRequest.Parameters["custom_context_memberships_url"];
+```
 
 Ask the Tool Consumer for the list of users in the context
 
+```csharp
     if (!string.IsNullOrEmpty(serviceUrl))
     {
         using (var client = new HttpClient())
@@ -20,3 +25,4 @@ Ask the Tool Consumer for the list of users in the context
                     sharedSecret);
         }
     }
+```
