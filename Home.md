@@ -1,1 +1,4 @@
-Welcome to the LtiLibrary wiki! Get started with the [Tutorial](wiki/tutorial) to launch an LTI tool in minutes!
+Welcome to the LtiLibrary wiki! 
+
+# Get Started
+* [Basic Launch]
