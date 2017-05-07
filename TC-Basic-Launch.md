@@ -4,10 +4,13 @@ First add LtiLibrary to your ASP.NET web site
 
 Add a `using` to your controller
 
+```csharp
     using LtiLibrary.NetCore.Lti.v1;
+```
 
 Build your LTI request
 
+```csharp
     public IActionResult Launch()
     {
         var request = new LtiRequest(LtiConstants.BasicLaunchLtiMessageType);
@@ -17,9 +20,11 @@ Build your LTI request
         request.Signature = request.SubstituteCustomVariablesAndGenerateSignature("secret");
         return View(request);
     }
+```
 
 And finally, use a View that will cause the user's browser to [post the request](wiki/TP-Basic-Launch) to the Tool Provider
 
+```html
     <!DOCTYPE html>
 
     <html>
@@ -40,5 +45,6 @@ And finally, use a View that will cause the user's browser to [post the request]
     </div>
     </body>
     </html>
+```
 
 That's it. Invoke the action, and launch the LTI tool!
