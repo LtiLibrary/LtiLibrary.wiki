@@ -1,4 +1,4 @@
-* [You must add a reference to assembly netstandard](you-must-add-a-reference-to-assembly-netstandard)
+* [You must add a reference to assembly netstandard](#you-must-add-a-reference-to-assembly-netstandard)
 
 ## You must add a reference to assembly netstandard
 
